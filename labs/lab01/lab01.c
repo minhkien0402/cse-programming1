@@ -47,44 +47,72 @@ long factorial(int n) {
 // 1.4a Recursive Fibonacci: fib(0) = 0, fib(1) = 1, fib(n) = fib(n-1) + fib(n-2)
 long fib_recursive(int n) {
     // TODO
-    (void)n;
-    return -1; // TODO: fix the return value
+    if(n <= 0) return 0;
+    if(n == 1 || n == 2) return 1;
+    return fib_recursive(n-1)+fib_recursive(n-2); // TODO: fix the return value
 }
 
 // 1.4b Iterative Fibonacci
 long fib_loop(int n) {
     // TODO
-    (void)n;
-    return -1; // TODO: fix the return value
+    if(n <= 0) return 0;
+    long preans = 0, ans = 1, tmp = 1;
+    for(int i = 2;i <= n;i++){
+        tmp = preans+ans;
+        preans = ans;
+        ans = tmp;
+    }
+    return tmp; // TODO: fix the return value
 }
 
 // 1.5 Return 1 if n is prime, otherwise 0 (numbers < 2 are not prime)
 int is_prime(int n) {
     // TODO: only need to try divisors i with i * i <= n
-    (void)n;
-    return -1; // TODO: fix the return value
+    if(n < 2) return 0;
+    for(int i = 2;i*i <= n;i++) if(n%i == 0) return 0;
+    return 1; // TODO: fix the return value
 }
 
 // 1.6 Greatest common divisor (Euclid's algorithm): gcd(a, b) = gcd(b, a % b), gcd(a, 0) = a
 int gcd(int a, int b) {
     // TODO
-    (void)a; (void)b;
-    return -1; // TODO: fix the return value
+    if(b == 0) return a;
+    return gcd(b,a%b); // TODO: fix the return value
 }
 
 // 1.7 Leap year
 int is_leap_year(int y) {
     // TODO
-    (void)y;
-    return -1; // TODO: fix the return value
+    if(y%400 == 0 || (y%4 == 0 && y%100 != 0)) return 1;
+    return 0; // TODO: fix the return value
 }
 
 // 1.8 Number of days in a month. You MUST use switch, grouping cases with the same result.
 // Return 0 if month is not in 1..12
 int days_in_month(int month, int year) {
     // TODO
-    (void)month; (void)year;
-    return -1; // TODO: fix the return value
+    switch (month)
+    {
+    case 1:
+    case 3:
+    case 5:
+    case 7:
+    case 8:
+    case 10:
+    case 12:
+        return 31;
+    case 4:
+    case 6:
+    case 9:
+    case 11:
+        return 30;
+    case 2:
+        if(year%400 == 0 || (year%4 == 0 && year%100 != 0)) return 29;
+        else return 28;
+    
+    default:
+        return 0;
+    }
 }
 
 int main() {
@@ -102,7 +130,7 @@ int main() {
     CHECK(factorial(5) == 120);
     CHECK(factorial(15) == 1307674368000L);
 
-    /*printf("1.4 fibonacci\n");
+    printf("1.4 fibonacci\n");
     CHECK(fib_recursive(0) == 0);
     CHECK(fib_recursive(1) == 1);
     CHECK(fib_recursive(20) == 6765);
@@ -133,7 +161,7 @@ int main() {
     CHECK(days_in_month(4, 2023) == 30);
     CHECK(days_in_month(2, 2023) == 28);
     CHECK(days_in_month(2, 2024) == 29);
-    CHECK(days_in_month(13, 2024) == 0);*/
+    CHECK(days_in_month(13, 2024) == 0);
 
     printf("\nResult: %d/%d PASS\n", passed, total);
     return passed == total ? 0 : 1;
