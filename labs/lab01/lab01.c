@@ -37,15 +37,15 @@ int sum_digits(int n) {
 }
 
 // 1.3 n! using a loop (0! = 1)
-long factorial(int n) {
+long long factorial(int n) {
     // TODO
-    long ans = 1;
+    long long ans = 1;
     for(int i = 2;i <= n;i++) ans *= i;
     return ans; // TODO: fix the return value
 }
 
 // 1.4a Recursive Fibonacci: fib(0) = 0, fib(1) = 1, fib(n) = fib(n-1) + fib(n-2)
-long fib_recursive(int n) {
+long long fib_recursive(int n) {
     // TODO
     if(n <= 0) return 0;
     if(n == 1 || n == 2) return 1;
@@ -53,10 +53,10 @@ long fib_recursive(int n) {
 }
 
 // 1.4b Iterative Fibonacci
-long fib_loop(int n) {
+long long fib_loop(int n) {
     // TODO
     if(n <= 0) return 0;
-    long preans = 0, ans = 1, tmp = 1;
+    long long preans = 0, ans = 1, tmp = 1;
     for(int i = 2;i <= n;i++){
         tmp = preans+ans;
         preans = ans;

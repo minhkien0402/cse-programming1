@@ -32,21 +32,28 @@ static int same_array(const int a[], const int b[], int n) {
 // 2.1 Maximum value of the array (n >= 1)
 int array_max(int a[], int n) {
     // TODO: note that the array may contain only negative numbers
-    (void)a; (void)n;
-    return -1;
+    int tmp = a[0];
+    for(int i = 0;i < n;i++) if(tmp < a[i]) tmp = a[i];
+    return tmp;
 }
 
 // 2.2 Arithmetic mean (n >= 1)
 double array_mean(int a[], int n) {
     // TODO: beware of integer division
-    (void)a; (void)n;
-    return -1;
+    int sum;
+    sum = 0;
+    for(int i = 0;i < n;i++) sum += a[i];
+    return (double)sum/n;
 }
 
 // 2.3 Reverse the array in place: {1, 2, 3} -> {3, 2, 1}
 void reverse_array(int a[], int n) {
     // TODO: swap a[i] and a[n - 1 - i]; only go up to the middle of the array
-    (void)a; (void)n;
+    for(int i = 0;i < n/2;i++){
+        int tmp = a[i];
+        a[n-1-i] = a[i];
+        a[i] = tmp;
+    }
 }
 
 // 2.4 Number of occurrences of value in the array
